@@ -1,19 +1,16 @@
 Welcome to the idps wiki!
 
 # 1. Instructions
-## 1.1 Installation
-https://suricata.readthedocs.io/en/latest/install.html
 ```
-git clone https://github.com/OISF/suricata.git
-cd suricata/
-git clone https://github.com/OISF/libhtp
 ./autogen.sh
-/configure --prefix=/usr/ --sysconfdir=/etc/ --localstatedir=/var/
-make
-sudo make install-full
-sudo suricata -c /etc/suricata//suricata.yaml -i eth0
+apt-get -y install libpcre3 libpcre3-dbg libpcre3-dev build-essential autoconf automake libtool libpcap-dev libnet1-dev libyaml-0-2 libyaml-dev zlib1g zlib1g-dev libmagic-dev libcap-ng-dev libjansson-dev pkg-config liblzma-dev liblz4-dev cargo
+./configure --enable-nfqueue --prefix=/usr --sysconfdir=/etc --localstatedir=/var
+make 
+make install-rules
+make install-full
 ```
-# Sites
+# 2. Execution
 ```
-https://www.howtoforge.com/tutorial/suricata-with-elk-and-web-front-ends-on-ubuntu-bionic-beaver-1804-lts/
+suricata -i wlan0 --init-errors-fatal
+cat /var/log/suricata/*
 ```
