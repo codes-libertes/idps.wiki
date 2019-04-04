@@ -18,51 +18,37 @@ make
 make install-rules
 make install-full
 suricata -i wlan0 --init-errors-fatal
-cat /var/log/suricata/*
+tail -f /var/log/suricata/*
 ```
-# 2. Instructions Logstash
+# 2. Instructions Filebeat
 ```
-curl -L -O https://artifacts.elastic.co/downloads/logstash/logstash-6.1.1.deb
-dpkg -i logstash-6.1.1.deb
-vim /etc/logstash/logstash.yml
-vim /etc/logstash/conf.d/logstash-poller.conf
-service logstash status
-service logstash start
+systemctl start filebeat.service
+tail -f /var/log/filebeat/*
 ```
-# 3. Instructions Elasticsearch
+# 3. Instructions Logstash
 ```
-wget --no-check-certificate -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
-apt-get install apt-transport-https
-echo "deb https://artifacts.elastic.co/packages/6.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-6.x.list
-apt-get update
-apt-get install elasticsearch
-vim /etc/elasticsearch/elasticsearch.yml
-service elasticsearch status
-service elasticsearch start
-journalctl -f
-journalctl --unit elasticsearch
-http://192.168.1.18:9200
+systemctl start logstash.service
+tail -f /var/log/logstash/*
 ```
-# 4. Instructions Kibana
+# 4. Instructions Elasticsearch
 ```
-apt-get install kibana
-vim /etc/kibana/kibana.yml
-service kibana status
-service kibana start
-http://192.168.1.18:5601
+systemctl start elasticsearch.service
+curl http://localhost:9200
 ```
-# 5. Instructions Filebeat
+# 5. Instructions Kibana
+## 5.1 Start the daemon
 ```
-curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-6.1.1-amd64.deb
-dpkg -i filebeat-6.1.1-amd64.deb
-vim /etc/filebeat/filebeat.yml
-service filebeat status
-service filebeat start
+systemctl start kibana.service
+http://localhost:5601
 ```
+## 5.2 Import the dashboard
+Management -> Saved Objects -> Import -> *bashboard.json
+
 # Sites
 ```
 https://www.howtoforge.com/tutorial/suricata-with-elk-and-web-front-ends-on-ubuntu-bionic-beaver-1804-lts/
 https://blog.foulquier.info/tutoriels/systeme/installation-elasticsearch-kibana-logstash-et-filebeat
+https://github.com/robcowart/synesis_lite_suricata
 ```
 
 
